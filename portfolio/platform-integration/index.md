@@ -23,7 +23,7 @@ permalink: /portfolio/platform-integration/
 {% include case-study/architecture.html flagship=site.data.platform_architecture %}
 
 <ul class="platform-decisions">
-  <li><strong>전달할 작업은 DB에 기록.</strong> Relay가 미전달 행을 잠그고 같은 jobId로 큐에 등록합니다. 중단된 전달은 다시 시도합니다.</li>
+  <li><strong>전달할 작업은 DB에 기록.</strong> 큐 등록에 실패하면 릴레이가 DB에 남은 미전달 작업을 다음 회차에 다시 등록합니다. 큐 등록 후 DB에 전달 결과를 기록하지 못한 경우에도 같은 작업 ID로 재시도합니다. 해당 ID가 큐에 남아 있으면 BullMQ는 작업을 추가하지 않습니다.</li>
   <li><strong>업무 완료는 API에서 기록.</strong> 결과와 DONE을 저장한 뒤 Consumer가 큐 처리를 끝냅니다. 외부 응답이 유실된 작업은 실제 처리 결과를 확인합니다.</li>
   <li><strong>외부 연동은 방식별로 분리.</strong> HTTP 요청·파일 수집·TCP 수신을 각각 구현하고, 본사 연동과 관세청 조회를 여러 부서에서 재사용했습니다.</li>
 </ul>

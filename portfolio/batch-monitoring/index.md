@@ -8,13 +8,13 @@ permalink: /portfolio/batch-monitoring/
 
 API·Worker 등 여러 컨테이너의 로그를 한곳에서 보기 위해 만들었습니다. 목적은 배치 작업 확인에 그치지 않고, 사용자가 화면을 어떻게 쓰는지, 알려지지 않은 채 반복되는 에러가 있는지, 응답이 느린 요청이 어디인지, 손봐야 할 기술 부채 후보가 무엇인지를 로그로 파악하는 것입니다.
 
-Docker Swarm 노드 두 대에서 프론트·API·Worker·Redis 서비스가 컨테이너로 실행되고, 모든 컨테이너 로그를 Loki로 모아 한 화면에서 조회합니다.
+Docker Swarm의 각 노드에서 Alloy가 해당 노드의 컨테이너별 로그 파일을 읽어 Loki로 전송합니다. 모니터링 화면에서는 서비스별 로그를 한곳에서 조회합니다.
 
 <figure class="log-flow">
   <div class="log-flow-scroll">
-  <svg viewBox="0 0 770 350" role="img" aria-labelledby="logflow-title logflow-desc" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 770 234" role="img" aria-labelledby="logflow-title logflow-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="logflow-title">로그 수집과 조회 구조</title>
-    <desc id="logflow-desc">Docker Swarm의 두 노드 각각에서 컨테이너별로 Docker 로그 파일(json-file)이 하나씩 만들어지고, 노드마다 하나의 Grafana Alloy가 그 파일들을 모아 읽는다. 두 Alloy가 Loki로 로그를 전송한다. 로그 모니터링 화면(Next.js)은 Loki에 조회를 요청하고 결과를 받는다.</desc>
+    <desc id="logflow-desc">각 Swarm 노드에서 컨테이너마다 별도의 json-file 로그 파일에 기록됩니다. 같은 노드의 Alloy가 이 파일들을 읽어 Loki로 전송하고, 모니터링 화면은 Loki에서 로그를 조회합니다.</desc>
     <defs>
       <marker id="lf-send" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0f766e"/></marker>
       <marker id="lf-query" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4b5563"/></marker>
@@ -25,46 +25,24 @@ Docker Swarm 노드 두 대에서 프론트·API·Worker·Redis 서비스가 컨
       <g id="lf-alloy"><rect width="44" height="38" rx="7" fill="#e7f4ef" stroke="#0f766e" stroke-width="1.8"/><path d="M11 10h22L25 21v9l-6-3v-6z" fill="#0f766e"/></g>
       <g id="lf-browser"><rect width="70" height="60" rx="6" fill="#fff" stroke="#4b5563" stroke-width="1.8"/><path d="M0 14h70" stroke="#4b5563" stroke-width="1.8"/><circle cx="9" cy="7" r="2.2" fill="#4b5563"/><circle cx="17" cy="7" r="2.2" fill="#4b5563"/><circle cx="25" cy="7" r="2.2" fill="#4b5563"/><path d="M10 28h50M10 38h36M10 48h44" stroke="#9ca3af" stroke-width="2.4"/></g>
     </defs>
-    <rect x="8" y="8" width="552" height="334" rx="10" fill="#f6faf8" stroke="#6b8f84" stroke-width="1.6" stroke-dasharray="7 5"/>
-    <text x="24" y="32" class="lf-t lf-b">Docker Swarm</text>
-    <rect x="28" y="62" width="324" height="126" rx="8" fill="#fff" stroke="#b5c4be" stroke-width="1.4"/>
-    <use href="#lf-container" x="44" y="76"/>
-    <path d="M76 89H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 77)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 89H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <use href="#lf-container" x="44" y="112"/>
-    <path d="M76 125H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 113)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 125H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <use href="#lf-container" x="44" y="148"/>
-    <path d="M76 161H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 149)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 161H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <path d="M140 89V161" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <path d="M140 125H186" stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#lf-gray)"/>
-    <use href="#lf-alloy" x="190" y="106"/>
-    <text x="212" y="172" class="lf-t" text-anchor="middle" fill="#0f766e">Alloy</text>
-    <rect x="28" y="200" width="324" height="126" rx="8" fill="#fff" stroke="#b5c4be" stroke-width="1.4"/>
-    <use href="#lf-container" x="44" y="214"/>
-    <path d="M76 227H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 215)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 227H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <use href="#lf-container" x="44" y="250"/>
-    <path d="M76 263H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 251)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 263H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <use href="#lf-container" x="44" y="286"/>
-    <path d="M76 299H98" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <g transform="translate(100 287)"><use href="#lf-file" transform="scale(.62)"/></g>
-    <path d="M122 299H140" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <path d="M140 227V299" stroke="#6b7280" stroke-width="2" fill="none"/>
-    <path d="M140 263H186" stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#lf-gray)"/>
-    <use href="#lf-alloy" x="190" y="244"/>
-    <text x="212" y="310" class="lf-t" text-anchor="middle" fill="#0f766e">Alloy</text>
-    <path d="M234 125H440V194" stroke="#0f766e" stroke-width="2.6" fill="none"/>
-    <path d="M234 263H440V194" stroke="#0f766e" stroke-width="2.6" fill="none"/>
-    <path d="M440 194H458" stroke="#0f766e" stroke-width="2.6" fill="none" marker-end="url(#lf-send)"/>
-    <text x="395" y="116" class="lf-t" text-anchor="middle" fill="#0f766e">전송</text>
+    <rect x="8" y="8" width="552" height="212" rx="10" fill="#f6faf8" stroke="#6b8f84" stroke-width="1.6" stroke-dasharray="7 5"/>
+    <text x="24" y="35" class="lf-t lf-b">Docker Swarm</text>
+    <rect x="23" y="48" width="342" height="156" rx="8" fill="#fff" stroke="#b5c4be" stroke-width="1.4"/>
+    <text x="40" y="75" class="lf-t lf-b">각 Swarm 노드</text>
+    <g fill="none" stroke="#6b7280" stroke-width="2">
+      <path d="M98 111H158 M196 111H230V136 M98 161H158 M196 161H230V136 M230 136H270" />
+    </g>
+    <use href="#lf-container" x="64" y="98"/>
+    <use href="#lf-file" x="162" y="93"/>
+    <use href="#lf-container" x="64" y="148"/>
+    <use href="#lf-file" x="162" y="143"/>
+    <use href="#lf-alloy" x="271" y="117"/>
+    <text x="80" y="193" class="lf-t" text-anchor="middle">컨테이너</text>
+    <text x="177" y="193" class="lf-t" text-anchor="middle">json-file</text>
+    <text x="293" y="193" class="lf-t" text-anchor="middle">Alloy</text>
+    <path d="M315 136H458" stroke="#0f766e" stroke-width="2.6" fill="none" marker-end="url(#lf-send)"/>
+    <text x="410" y="123" class="lf-t" text-anchor="middle">전송</text>
+    <g transform="translate(0 -58)">
     <path d="M462 176v36a25 7 0 0 0 50 0v-36" fill="#fff" stroke="#4b5563" stroke-width="1.8"/>
     <ellipse cx="487" cy="176" rx="25" ry="7" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.8"/>
     <path d="M462 194a25 7 0 0 0 50 0" fill="none" stroke="#4b5563" stroke-width="1.8"/>
@@ -77,6 +55,7 @@ Docker Swarm 노드 두 대에서 프론트·API·Worker·Redis 서비스가 컨
     <use href="#lf-browser" x="650" y="164"/>
     <text x="685" y="252" class="lf-t lf-b" text-anchor="middle">로그 모니터링</text>
     <text x="685" y="274" class="lf-t" text-anchor="middle">Next.js</text>
+    </g>
   </svg>
   </div>
   <figcaption>각 노드의 Alloy가 Docker 로그 파일을 읽어 Loki로 보냅니다.<span class="log-flow-hint"> 좁은 화면에서는 좌우로 밀어 볼 수 있습니다.</span></figcaption>

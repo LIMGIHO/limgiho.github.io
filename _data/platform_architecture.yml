@@ -209,14 +209,12 @@ nodes:
   width: 170
   height: 100
   summary: DB에 남은 미전달 작업을 큐에 전달
-  implementation: FOR UPDATE SKIP LOCKED로 미전달 행을 잠그고, 같은 jobId로 큐 등록 후 전달 상태를 갱신해 커밋합니다. 큐 등록 중에는 DB 트랜잭션을 유지합니다.
-    업무 완료까지 기다리지는 않습니다.
+  implementation: 릴레이는 큐별 Redis 잠금으로 실행 회차를 조율합니다. DB에서 미등록 작업을 조회해 같은 jobId로 BullMQ에 등록하고, DB에 등록 시각과 횟수를 기록합니다.
   structure: polling service · 전달 기록 repository · queue publisher
-  operation: 중간 종료로 DB 변경이 롤백되면 다음 조회에서 다시 처리합니다. DONE이 확인되면 재등록 없이 전달 기록만 정리합니다. Redis 대기 시간과 트랜잭션 시간을 제한하고, 오류·미전달
-    대기 시간을 관측합니다.
+  operation: 큐 등록 실패 시 미전달 작업을 다음 회차에 다시 조회합니다. 큐 등록 뒤 DB 기록에 실패하면 같은 ID로 재시도하고, 큐에 그 ID가 남아 있으면 BullMQ가 중복 등록을 막습니다.
   inputs: DB 미전달 작업 · 기존 jobId와 payload
   outputs: BullMQ 등록 · DB 전달 확인 기록
-  contract: 동일 큐·동일 jobId · 행 잠금 · 전달 상태와 업무 상태 분리
+  contract: 동일 큐·동일 jobId · 큐별 실행 잠금 · 전달 상태와 업무 상태 분리
   deployment: Consumer와 같은 Worker 프로젝트
   rationale: API의 DB 저장과 Redis 등록 사이에서 프로세스가 종료돼도 전달할 작업을 DB에서 다시 찾도록 합니다. 중복 전달 가능성은 API의 완료 확인과 업무별 멱등 처리로 다룹니다.
 - id: worker
@@ -307,7 +305,7 @@ edges:
 - id: data-relay
   to: relay
   flow: sync
-  label: 미전달 선점 · 전달 기록
+  label: 미전달 조회 · 전달 기록
   path: M710 520 H750 V350 H795
   label_x: 640
   label_y: 435
