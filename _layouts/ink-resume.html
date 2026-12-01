@@ -13,7 +13,7 @@
     <title>{{ site.name | escape }} — {{ resume_role | escape }} · 경력기술서</title>
     <link rel="icon" href="data:,">
     <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/ink-resume.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/ink-resume.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if career_variant.stylesheet %}<link rel="stylesheet" href="{{ career_variant.stylesheet | relative_url }}">{% endif %}
   </head>
   <body{% if career_variant.theme %} class="theme-{{ career_variant.theme | escape }}"{% endif %}>
