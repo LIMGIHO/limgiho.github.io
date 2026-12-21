@@ -1,6 +1,0 @@
----
-layout: portfolio
-portfolio_profile: default
-portfolio_palette: product
-permalink: /test2/
----

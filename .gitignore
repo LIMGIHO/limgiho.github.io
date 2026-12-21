@@ -15,3 +15,15 @@ __pycache__/
 _workspace/
 output/playwright/
 .impeccable/
+paseo-control-center/
+
+# Private job applications, drafts, and local session artifacts
+applications/
+TODO.md
+codex-session-*
+untitled*.md
+orca-paste-*.png
+docs/research/
+docs/superpowers/
+docs/application-drafts/
+output/

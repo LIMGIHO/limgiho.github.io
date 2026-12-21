@@ -7,7 +7,7 @@ name: 임기호
 title: Software Engineer | Full-Stack · Platform · Integration
 url: https://limgiho.github.io
 baseurl: ""
-website: /assets/resume/lim-giho-resume.pdf
+# website: (updated PDF link removed)
 website_title: 경력기술서
 website_link_text: PDF 다운로드
 portfolio_url: /portfolio/
@@ -25,9 +25,7 @@ github_username: limgiho
 
 # About Section
 about_title: About Me
-about_profile_image: dunning-Kruger-Effect.webp
-about_profile_image_alt: 지식과 경험에 따른 자신감의 변화를 그린 그래프
-about_profile_image_caption: 우매함의 봉우리를 경계하며, 모르는 것을 인정하고 계속 배우려 합니다.
+# about_profile_image removed (dunning-Kruger-Effect.webp)
 # 소개 문구: _data/about.yml
 # general: 업무 개선·자동화 / backend: 데이터 정합성·운영 안정성
 # 변경 후 로컬 Jekyll 서버를 재시작하면 선택한 소개가 반영됩니다.
