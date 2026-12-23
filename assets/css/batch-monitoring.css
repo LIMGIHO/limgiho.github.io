@@ -12,3 +12,10 @@
 .case-batch-monitoring .log-flow figcaption{margin:8px 0 0;color:var(--muted);font-size:13px}
 .case-batch-monitoring .log-flow-hint{display:none}
 @media (max-width:620px){.case-batch-monitoring .log-flow-hint{display:inline}}
+.case-batch-monitoring .monitor-capture figcaption{margin:8px 0 0;color:var(--muted);font-size:13px}
+.case-batch-monitoring .monitor-capture+p,.case-batch-monitoring .log-flow+p{margin-top:18px}
+.case-batch-monitoring .monitor-capture.is-panel,.case-batch-monitoring .monitor-capture.is-snippet{margin-inline:auto}
+.case-batch-monitoring .monitor-capture.is-panel{max-width:441px}
+.case-batch-monitoring .monitor-capture.is-stack{max-width:946px;margin-inline:auto}
+.case-batch-monitoring .monitor-capture.is-snippet{max-width:416px}
+@media (max-width:620px){.case-batch-monitoring .monitor-capture.is-stack a{overflow-x:auto}.case-batch-monitoring .monitor-capture.is-stack img{width:600px;max-width:none}.case-batch-monitoring .monitor-capture.is-wide .log-flow-hint{display:inline}.case-batch-monitoring .monitor-capture.is-wide a{overflow-x:auto}.case-batch-monitoring .monitor-capture.is-wide img{width:900px;max-width:none}}
