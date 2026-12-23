@@ -39,11 +39,9 @@ jobs:
       - name: Verify public routes
         run: |
           test -f _site/index.html
-          test -f _site/test1/index.html
           test -f _site/portfolio/index.html
-          test -f _site/daangn/index.html
-          test -f _site/daangn/portfolio/index.html
-          test -f _site/assets/resume/lim-giho-daangn-local-jobs-v16.pdf
+          test -f _site/portfolio/batch-monitoring/index.html
+          test -f _site/portfolio/platform-integration/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
